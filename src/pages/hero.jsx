@@ -8,6 +8,7 @@ import Header from "../components/Header";
 import ExperienceSection from "../components/ExperienceSection";
 import ProjectsSection from "../components/ProjectsSection";
 import AboutSection from "../components/AboutSection";
+import DemoVideoSection from "../components/DemoVideoSection";
 import TechStackSection from "../components/TechStackSection";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
@@ -53,6 +54,12 @@ const Portfolio = () => {
 
         <section id="projects">
           <ProjectsSection theme={theme} darkMode={darkMode} />
+        </section>
+
+        <hr className={theme.hr} />
+
+        <section id="demo">
+          <DemoVideoSection theme={theme} />
         </section>
 
         <hr className={theme.hr} />
