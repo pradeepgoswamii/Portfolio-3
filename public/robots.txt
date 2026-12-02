@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portfolio-3-omega-one.vercel.app/sitemap.xml
