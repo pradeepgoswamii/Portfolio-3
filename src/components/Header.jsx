@@ -5,8 +5,15 @@ import { stats } from "../data/portfolioData";
 
 const Header = ({ theme, darkMode, time, gitValue }) => {
   return (
-    <header className="space-y-8 mt-14">
-      <div className="flex items-start justify-between">
+    <header className="relative mt-14 overflow-hidden rounded-2xl">
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/windmill.webp')" }}
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
+      <div className="relative z-10 space-y-8 p-6">
+        <div className="flex items-start justify-between">
         <div className="space-y-8">
           {/* Avatar + Status */}
           <div className="relative inline-block">
@@ -225,6 +232,7 @@ const Header = ({ theme, darkMode, time, gitValue }) => {
             </div>
           </div>
           <Code size={18} className="text-neutral-600 transition-colors" />
+        </div>
         </div>
       </div>
     </header>
