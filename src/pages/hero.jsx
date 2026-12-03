@@ -1,23 +1,26 @@
 import React, { useState } from "react";
 import { useTheme } from "../hooks/useTheme";
-import { useTime } from "../hooks/useTime";
 
 import CursorEffect from "../components/CursorEffect";
 import BackgroundPattern from "../components/BackgroundPattern";
-import Header from "../components/Header";
+import Navbar from "../components/Navbar";
 import ExperienceSection from "../components/ExperienceSection";
 import ProjectsSection from "../components/ProjectsSection";
 import AboutSection from "../components/AboutSection";
 import TechStackSection from "../components/TechStackSection";
-import Footer from "../components/Footer";
-import Navbar from "../components/Navbar";
-import useGithubCommits from "../hooks/useGithubCommits";
 import GitContributionMap from "../components/GitContributionMap";
+import Footer from "../components/Footer";
+import {
+  SideIndex,
+  HeroSection,
+  QuoteSection,
+  HighlightsSection,
+  GuestbookSection,
+  BottomBar,
+} from "../components/ReferenceSections";
 
 const Portfolio = () => {
-  const { gitValue } = useGithubCommits();
   const { darkMode, setDarkMode, theme } = useTheme();
-  const time = useTime();
   const [hoveredTech, setHoveredTech] = useState(null);
 
   return (
@@ -27,23 +30,21 @@ const Portfolio = () => {
       <Navbar theme={theme} darkMode={darkMode} setDarkMode={setDarkMode} />
       <CursorEffect darkMode={darkMode} />
       <BackgroundPattern theme={theme} />
+      <SideIndex theme={theme} />
 
       <main className="max-w-3xl mx-auto px-6 pt-24 relative z-10 space-y-16">
-        <Header
-          theme={theme}
-          darkMode={darkMode}
-          time={time}
-          gitValue={gitValue}
-        />
+        <HeroSection theme={theme} darkMode={darkMode} />
 
         <hr className={theme.hr} />
 
-        <TechStackSection
-          theme={theme}
-          darkMode={darkMode}
-          hoveredTech={hoveredTech}
-          setHoveredTech={setHoveredTech}
-        />
+        <section id="skills">
+          <TechStackSection
+            theme={theme}
+            darkMode={darkMode}
+            hoveredTech={hoveredTech}
+            setHoveredTech={setHoveredTech}
+          />
+        </section>
 
         <section id="work">
           <ExperienceSection theme={theme} darkMode={darkMode} />
@@ -61,11 +62,17 @@ const Portfolio = () => {
           <AboutSection theme={theme} darkMode={darkMode} />
         </section>
 
-        <hr className={theme.hr} />
+        <QuoteSection theme={theme} />
 
-        <GitContributionMap theme={theme} darkMode={darkMode} />
+        <section id="open-source">
+          <GitContributionMap theme={theme} darkMode={darkMode} />
+        </section>
 
-        <hr className={theme.hr} />
+        <HighlightsSection theme={theme} />
+
+        <GuestbookSection theme={theme} />
+
+        <BottomBar theme={theme} />
 
         <Footer theme={theme} darkMode={darkMode} />
       </main>

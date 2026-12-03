@@ -105,9 +105,16 @@ const Navbar = ({ theme, darkMode, setDarkMode }) => {
   }, [handleKeyDown]);
 
   const navLinks = [
-    { name: "Work", href: "/#work", section: "work" },
     { name: "Projects", href: "/#projects", section: "projects" },
+    { name: "Shenanigans", href: "/#highlights", section: "highlights" },
     { name: "Blogs", href: "/blogs", section: "blogs" },
+    { name: "GuestBook", href: "/#comments", section: "comments" },
+    {
+      name: "Resume",
+      href: "/Pradeep_Goswami_Resume.pdf",
+      section: "resume",
+      external: true,
+    },
   ];
 
   const handleNavClick = (e, link) => {
@@ -167,20 +174,36 @@ const Navbar = ({ theme, darkMode, setDarkMode }) => {
               </Link>
 
               <nav className="flex items-center gap-6 pb-1.5">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.name}
-                    to={link.href}
-                    onClick={(e) => handleNavClick(e, link)}
-                    className={`text-sm font-medium transition-colors duration-200 ${
-                      darkMode
-                        ? "text-white hover:text-white"
-                        : "text-black hover:text-black"
-                    }`}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
+                {navLinks.map((link) =>
+                  link.external ? (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`text-sm font-medium transition-colors duration-200 ${
+                        darkMode
+                          ? "text-white hover:text-white"
+                          : "text-black hover:text-black"
+                      }`}
+                    >
+                      {link.name}
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.name}
+                      to={link.href}
+                      onClick={(e) => handleNavClick(e, link)}
+                      className={`text-sm font-medium transition-colors duration-200 ${
+                        darkMode
+                          ? "text-white hover:text-white"
+                          : "text-black hover:text-black"
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  ),
+                )}
               </nav>
             </div>
 
